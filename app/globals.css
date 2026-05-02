@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Brand palette — see DESIGN.md for token meanings.
+   Tailwind v4 derives utilities from these custom properties:
+   --color-chaiya-green-700  →  bg-chaiya-green-700, text-chaiya-green-700, etc. */
+@theme {
+  --color-chaiya-green-600: #2a6044;
+  --color-chaiya-green-700: #1a4731;
+  --color-chaiya-green-800: #123320;
+
+  --color-chaiya-gold-500: #c9a84c;
+  --color-chaiya-gold-600: #a98a2e;
+
+  --color-ink-50: #f5f7f6;
+  --color-ink-200: #d8dedb;
+  --color-ink-500: #6b7873;
+  --color-ink-700: #3a4540;
+  --color-ink-900: #111714;
+}
+
+/* Fonts injected by next/font (see app/layout.tsx).
+   `inline` resolves var() at runtime against the html element. */
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-thai: var(--font-thai);
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink-900);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Brand focus ring — gold, visible against both white and deep-green surfaces. */
+*:focus-visible {
+  outline: 2px solid var(--color-chaiya-gold-500);
+  outline-offset: 2px;
+}
+
+/* Thai locale: swap to Noto Sans Thai for both body and headings,
+   add line-height room (Thai glyphs need vertical space). */
+html[lang="th"] body {
+  font-family: var(--font-thai), system-ui, -apple-system, sans-serif;
+}
+html[lang="th"] {
+  --leading-th: 1.75;
+}
+.leading-th {
+  line-height: var(--leading-th, 1.75);
+}
